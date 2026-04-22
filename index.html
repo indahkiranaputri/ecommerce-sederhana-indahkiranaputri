@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirana's MakeUp | Official Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Global */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff0f3;
+            color: #4a4a4a;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigasi */
+        header {
+            background-color: #ff8fa3;
+            color: white;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 { margin: 0; font-size: 1.6rem; letter-spacing: 2px; font-weight: 700; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: #ffe3e8; }
+
+  .hero {
+    /* Gunakan background-color sebagai cadangan jika gambar gagal */
+    background-color: #ff8fa3; 
+    
+    /* Gunakan URL sederhana */
+    background-image: url('background.jpg.jfif');
+    
+    /* Pengaturan posisi agar rapi */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+            
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efek Parallax */
+            height: 90vh; /* Tinggi hampir satu layar penuh */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+        }
+
+        .hero h2 { 
+            font-size: 3.5rem; 
+            margin-bottom: 15px; 
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5); 
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            max-width: 700px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .btn-main {
+            background-color: #ff4d6d;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-main:hover { 
+            background-color: #c9184a; 
+            transform: scale(1.05);
+        }
+
+        /* Section Produk */
+        .section-title { 
+            text-align: center; 
+            margin: 60px 0 40px; 
+            color: #ff4d6d; 
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #ff8fa3;
+            display: block;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            padding: 0 8% 80px 8%;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 { font-size: 1.2rem; margin: 10px 0; color: #333; }
+
+        .price { color: #ff4d6d; font-weight: bold; font-size: 1.3rem; margin-bottom: 20px; }
+
+        .btn-add {
+            background-color: #ffb3c1;
+            color: #c9184a;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-add:hover { background-color: #ff4d6d; color: white; }
+
+        /* Footer */
+        footer {
+            background-color: #ff8fa3;
+            color: white;
+            text-align: center;
+            padding: 50px 5%;
+        }
+
+        footer b { color: #fff; text-decoration: underline; }
+
+        /* Responsif untuk HP */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            header { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div id="logo"><h1>Kirana's MakeUp</h1></div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#produk">Produk</a>
+            <a href="#">Kategori</a>
+            <a href="#">Keranjang</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Pancarkan Kilau Cantikmu</h2>
+            <p>Temukan Koleksi MakeUp Premium Khusus Untuk Kecantikan Alami Setiap Wanita.</p>
+            <a href="#produk" class="btn-main">Mulai Belanja</a>
+        </section>
+
+        <h2 class="section-title">Produk Unggulan Kami</h2>
+
+        <section id="produk" class="product-container">
+            <article class="product-card">
+                <img src="lipstik.jpg.jfif" alt="Lipstick Kirana">
+                <h3>Velvet Matte Lipstick</h3>
+                <p class="price">Rp 95.000</p>
+                <button class="btn-add">Tambah ke Keranjang</button>
+            </article>
+
+            <article class="product-card">
+                <img src="blushon.jpg.jfif" alt="Blush On Kirana">
+                <h3>Rosy Glow Blush</h3>
+                <p class="price">Rp 100.000</p>
+                <button class="btn-add">Tambah ke Keranjang</button>
+            </article>
+
+            <article class="product-card">
+                <img src="cushion.jpg.jfif" alt="Cushion Kirana">
+                <h3>Flawless Cushion SPF 30</h3>
+                <p class="price">Rp 165.000</p>
+                <button class="btn-add">Tambah ke Keranjang</button>
+            </article>
+
+            <article class="product-card">
+                <img src="eyeshadow.jpg.jfif" alt="Eyeshadow Kirana">
+                <h3>Peach Palette Eyeshadow</h3>
+                <p class="price">Rp 120.000</p>
+                <button class="btn-add">Tambah ke Keranjang</button>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hubungi Kami: <b>@kiranamakeup_id</b> | WhatsApp: 0811-0076-7732</p>
+        <p>&copy; 2026 Kirana's MakeUp. Semua Produk Terjamin BPOM.</p>
+    </footer>
+
+</body>
+</html>
